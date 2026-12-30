@@ -10,6 +10,27 @@ A TunerPro definition file (XDF) for the **GM P08 PCM** in a
 | Calibration | 9365043, broadcast code CPJS |
 | XDF format | TunerPro XDFFORMAT 1.70, 31 parameters |
 
+## The project, short version
+
+- **Truck:** 1998 Chevy S10, 2.2L LN2, manual transmission, GM P08 PCM,
+  OSID 9364976.
+- **Goal:** turbocharge it at a safe 4–6 psi on stock everything — no
+  intercooler — guarded by a wideband AFR gauge, premium fuel, and a
+  hard lift at 12.0 AFR or leaner under boost.
+- **Problem:** no TunerPro XDF existed for any P08 operating system, so
+  the stock tune couldn't be edited with free tools.
+- **What was done:** stock PCM read with PCM Hammer + OBDX Pro VX; fuel,
+  spark, and PE tables located by tracing the OS lookup code in the bin;
+  segment checksum solved; every XDF address byte-verified against the
+  stock file.
+- **Status:** XDF done (31 parameters). Next step is idle logging to
+  prove MAP-row kPa and spark scaling. Nothing has been flashed yet.
+- **Safety:** log first, wideband before boost, start at 4 psi. Use at
+  your own risk.
+
+![XDF parameter categories](images/parameter-categories.png)
+![Fuel tables in the XDF](images/fuel-tables.png)
+
 No ready-made XDF for any P08 operating system could be found anywhere
 (forums, GitHub, TunerPro definitions, Universal Patcher) as of
 December 2026, so this one was built by reverse-engineering a verified
